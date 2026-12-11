@@ -1,0 +1,26 @@
+# The shared commit hooks. A project's lefthook.yml pulls them in with
+#
+#   extends:
+#     - node_modules/wicked-devtools/config/lefthook.yml
+#
+# and keeps its own pre-push (and anything else specific to it) alongside.
+
+pre-commit:
+  # One after another: the formatter stages what it fixes before the linter reads it.
+  parallel: false
+  jobs:
+    - name: format
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,yml,yaml,css}"
+      # A commit of only ignored files (generated ones, say) has nothing to check: that's fine.
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: "*.{js,jsx,ts,tsx,mjs,cjs}"
+      run: pnpm exec oxlint --no-error-on-unmatched-pattern {staged_files}
+
+# Commit messages follow Conventional Commits: the release reads them to choose the next
+# version and write the changelog.
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}

@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+*.tsbuildinfo
+.DS_Store
+# Throwaway scripts and their output.
+scripts/tmp/
+# Claude Code runtime state.
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

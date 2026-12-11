@@ -1,0 +1,42 @@
+{
+  "git": {
+    "requireBranch": "main",
+    "requireCleanWorkingDir": true,
+    "requireUpstream": true,
+    "commitMessage": "chore(release): v${version}",
+    "tagName": "v${version}",
+    "tagAnnotation": "Release v${version}",
+    "push": true
+  },
+  "npm": {
+    "publish": false
+  },
+  "github": {
+    "release": false
+  },
+  "hooks": {
+    "before:init": ["pnpm preflight", "pnpm release:check"]
+  },
+  "plugins": {
+    "@release-it/conventional-changelog": {
+      "infile": "CHANGELOG.md",
+      "header": "# Changelog",
+      "preset": {
+        "name": "conventionalcommits",
+        "types": [
+          { "type": "feat", "section": "Added" },
+          { "type": "fix", "section": "Fixed" },
+          { "type": "perf", "section": "Changed" },
+          { "type": "revert", "section": "Reverted" },
+          { "type": "refactor", "hidden": true },
+          { "type": "build", "hidden": true },
+          { "type": "ci", "hidden": true },
+          { "type": "docs", "hidden": true },
+          { "type": "test", "hidden": true },
+          { "type": "style", "hidden": true },
+          { "type": "chore", "hidden": true }
+        ]
+      }
+    }
+  }
+}

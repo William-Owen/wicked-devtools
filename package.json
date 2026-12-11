@@ -1,0 +1,66 @@
+{
+  "name": "wicked-devtools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared commit and release tooling: the wicked-commit form, commitlint, lefthook and release-it configs",
+  "license": "UNLICENSED",
+  "bin": {
+    "wicked-commit": "dist/commit.js",
+    "wicked-release-check": "dist/release-check.js"
+  },
+  "files": [
+    "dist",
+    "config"
+  ],
+  "type": "module",
+  "scripts": {
+    "hooks": "lefthook install",
+    "build": "tsc -p tsconfig.build.json",
+    "commit": "node src/commit.ts",
+    "commitall": "node src/commit.ts --all",
+    "lint": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "knip": "knip",
+    "release": "release-it",
+    "release:check": "node src/release-check.ts",
+    "preflight": "pnpm lint && pnpm fmt:check && pnpm typecheck && pnpm build && pnpm knip && pnpm test"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@commitlint/config-conventional": "^21.3.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@release-it/conventional-changelog": "^12.0.2",
+    "@types/node": "^26.6.6",
+    "knip": "^6.45.1",
+    "lefthook": "^2.2.2",
+    "oxfmt": "^0.78.0",
+    "oxlint": "^1.93.0",
+    "release-it": "^21.2.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": "^21.0.0",
+    "@release-it/conventional-changelog": "^12.0.0",
+    "lefthook": "^2.0.0",
+    "release-it": "^21.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@release-it/conventional-changelog": {
+      "optional": true
+    },
+    "release-it": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@12.21.0"
+}

@@ -1,0 +1,3 @@
+allowBuilds:
+  # Hooks are installed by `pnpm setup` instead.
+  lefthook: false

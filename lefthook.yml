@@ -1,0 +1,16 @@
+# This repo uses its own shared hooks, as every project does.
+extends:
+  - config/lefthook.yml
+
+pre-commit:
+  jobs:
+    # Projects install from git, so dist/ is committed: rebuild it with every commit that
+    # changes the source, so it always matches.
+    - name: build
+      glob: "src/**/*.ts"
+      run: pnpm build && git add dist
+
+pre-push:
+  jobs:
+    - name: preflight
+      run: pnpm preflight
