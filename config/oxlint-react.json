@@ -1,0 +1,11 @@
+{
+  "overrides": [
+    {
+      "files": ["**/*.tsx", "**/*.jsx"],
+      "plugins": ["typescript", "unicorn", "import", "promise", "vitest", "react", "jsx-a11y"],
+      "rules": {
+        "react/react-in-jsx-scope": "off"
+      }
+    }
+  ]
+}

@@ -8,14 +8,13 @@
     "tagAnnotation": "Release v${version}",
     "push": true
   },
-  "npm": {
-    "publish": false
-  },
+  "npm": false,
   "github": {
     "release": false
   },
   "hooks": {
-    "before:init": ["pnpm preflight", "pnpm release:check"]
+    "before:init": ["pnpm preflight", "pnpm release:check"],
+    "after:bump": ["pnpm exec wicked-version ${version}"]
   },
   "plugins": {
     "@release-it/conventional-changelog": {

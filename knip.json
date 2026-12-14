@@ -1,5 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/{commit,release-check,gate,inspect,version}.ts",
+    "src/changelog.ts",
+    "src/fixtures/server.ts"
+  ],
   "ignore": ["dist/**"],
-  "ignoreDependencies": ["@release-it/conventional-changelog"]
+  "ignoreDependencies": ["@release-it/conventional-changelog", "wicked-devtools"]
 }
