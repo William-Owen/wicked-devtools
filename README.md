@@ -42,3 +42,7 @@ What stays in each project: its CHANGELOG.md, the list of files that hold its ve
 | `release-it.json`                                          | The release steps, version writing, tag format and changelog sections | [release.md](docs/release.md)       |
 
 Working on this package: [development.md](docs/development.md).
+
+## License
+
+[MIT](LICENSE).

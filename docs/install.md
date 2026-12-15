@@ -10,6 +10,8 @@ Use the latest tag (`git ls-remote --tags https://github.com/William-Owen/wicked
 
 The package is installed from git with its built commands in `dist/`, so it needs no build step in the project. It needs Node 22.18 or later.
 
+Always install it with the `github:` specifier, as above. It isn't published to npm, so a plain `"wicked-devtools": "^1.0.0"` would make pnpm look for it on npm and install whatever package someone else has published under that name.
+
 ## What the project installs alongside
 
 The package brings `@clack/prompts` and `@commitlint/config-conventional` itself. The tools it runs or configures are peer dependencies: the project installs the ones it uses, so their own commands are on its path and their versions are the project's choice. All are optional except commitlint and lefthook.
@@ -36,9 +38,9 @@ By package name, only what package.json's `exports` lists can be reached: `wicke
 
 ## Building elsewhere
 
-Every `pnpm install` that includes devDependencies fetches this package from GitHub, and an app that imports [`wicked-devtools/changelog`](changelog.md) needs it to build. So wherever a project is installed or built outside your machine, such as a Docker image, must be able to fetch the repository:
+Every `pnpm install` that includes devDependencies fetches this package from GitHub, and an app that imports [`wicked-devtools/changelog`](changelog.md) needs it to build. So wherever a project is installed or built outside your machine, such as a Docker image, must be able to reach github.com:
 
-- While the repository is private, the build needs a GitHub token with read access to it, for example a build secret used by git (`git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"`) before `pnpm install`, removed afterwards so it isn't left in the image.
+- The repository is public, so no GitHub token is needed. If a build still sets one up for this package (a git `insteadOf` rule with an access token), that can be removed.
 - A `file:` dependency (below) can't be fetched there at all: the build context doesn't contain the folder next to the project.
 
 ## Update
