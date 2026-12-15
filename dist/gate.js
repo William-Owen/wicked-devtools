@@ -24,7 +24,7 @@
  * as well.
  */
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync, } from "node:fs";
 import { resolve } from "node:path";
 import { versionTargets } from "./version-files.js";
 /** How many passes to remember: enough to move between a few branches without losing one. */
@@ -61,8 +61,14 @@ const workingTree = () => {
     try {
         const index = gitFile("index");
         // Starting from the real index lets Git skip re-hashing files that haven't changed.
-        if (existsSync(index))
+        if (existsSync(index)) {
             copyFileSync(index, scratch);
+            // Git re-hashes a file whose stat looks unchanged when it isn't older than the index
+            // ("racy" files: changed in the same second the index was written). The copy must keep
+            // the index's time, rounded down, or a same-size edit made that second goes unseen.
+            const { atimeMs, mtimeMs } = statSync(index);
+            utimesSync(scratch, Math.floor(atimeMs) / 1000, Math.floor(mtimeMs) / 1000);
+        }
         const env = { GIT_INDEX_FILE: scratch };
         git(["add", "--all"], env);
         return git(["write-tree"], env);
