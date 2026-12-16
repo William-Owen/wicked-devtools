@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2](https://github.com/William-Owen/wicked-devtools/compare/v1.0.1...v1.0.2) (2026-12-16)
+
+### Fixed
+
+* **release:** keep hidden commit types out of the changelog ([c6d8f11](https://github.com/William-Owen/wicked-devtools/commit/c6d8f11c17cc95b3d0e478741e985de039d28839))
+
 ## [1.0.1](https://github.com/William-Owen/wicked-devtools/compare/v1.0.0...v1.0.1) (2026-12-15)
 
 * add MIT licence and update docs for a public repo ([0a654ee](https://github.com/William-Owen/wicked-devtools/commit/0a654eefd27749cd9d58c5cf8f4c215c1158c9e2))

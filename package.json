@@ -1,6 +1,6 @@
 {
   "name": "wicked-devtools",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Shared tooling for my pnpm projects: commit form, release check, version writer, changelog parser, check gate, inspect, and lint, format, TypeScript, commitlint, lefthook and release-it configs",
   "license": "MIT",
