@@ -27,13 +27,13 @@
           { "type": "fix", "section": "Fixed" },
           { "type": "perf", "section": "Changed" },
           { "type": "revert", "section": "Reverted" },
-          { "type": "refactor", "hidden": true },
-          { "type": "build", "hidden": true },
-          { "type": "ci", "hidden": true },
-          { "type": "docs", "hidden": true },
-          { "type": "test", "hidden": true },
-          { "type": "style", "hidden": true },
-          { "type": "chore", "hidden": true }
+          { "type": "refactor", "effect": "hidden" },
+          { "type": "build", "effect": "hidden" },
+          { "type": "ci", "effect": "hidden" },
+          { "type": "docs", "effect": "hidden" },
+          { "type": "test", "effect": "hidden" },
+          { "type": "style", "effect": "hidden" },
+          { "type": "chore", "effect": "hidden" }
         ]
       }
     }

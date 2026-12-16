@@ -7,7 +7,9 @@ A project releases by running `pnpm release` on `main`. release-it, with the con
 `wicked-release-check` is `release:check`. It:
 
 1. lints every commit since the last release with commitlint, which catches commits made with `--no-verify`;
-2. stops the release when none of them is user-visible (`feat`, `fix`, `perf`, `revert` or a breaking change), because the changelog preset would otherwise cut a patch release for hidden-only commits.
+2. stops the release when none of them is user-visible (`feat`, `fix`, `perf`, `revert` or a breaking change): such a release would have an empty changelog entry, and when the preset picks no version release-it asks for one, or cuts a patch with `--ci`.
+
+The changelog lists `feat` under Added, `fix` under Fixed, `perf` under Changed and `revert` under Reverted. `refactor`, `build`, `ci`, `docs`, `test`, `style` and `chore` are left out, and don't bump the version on their own. The config marks them `"effect": "hidden"`, which the conventionalcommits preset has read since v10, the version `@release-it/conventional-changelog` 12 uses. The older `"hidden": true` is ignored by it, and would list those commits without a heading. `src/release-config.test.ts` runs the config through the real preset to catch a change like that.
 
 ## Integrate
 
